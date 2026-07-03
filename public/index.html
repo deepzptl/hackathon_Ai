@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Generate MongoDB queries from plain English." />
+    <title>MongoDB Query Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="/" aria-label="Query Assistant home">
+          <span class="brand-mark">Q</span>
+          <span>Query Assistant</span>
+        </a>
+
+        <nav aria-label="Database collections">
+          <p class="nav-label">Collections</p>
+          <ul>
+            <li class="active"><span class="dot"></span>Vendors</li>
+            <li>Organizations</li>
+            <li>Employees</li>
+            <li>Departments</li>
+            <li>Locations</li>
+            <li>Users & profiles</li>
+            <li>Funding</li>
+            <li>Inventory</li>
+            <li>Devices</li>
+          </ul>
+        </nav>
+
+        <div class="sidebar-note">
+          <span class="status-dot"></span>
+          Read-only mode
+        </div>
+      </aside>
+
+      <main>
+        <section class="hero">
+          <div class="eyebrow">NATURAL LANGUAGE → MONGODB</div>
+          <h1>Ask your database<br />in plain English.</h1>
+          <p>Describe the data you need. Gemini will return one ready-to-use MongoDB query based on your schema.</p>
+        </section>
+
+        <section class="query-card" aria-labelledby="query-title">
+          <form id="query-form">
+            <label id="query-title" for="question">What would you like to find?</label>
+            <textarea id="question" name="question" rows="4" maxlength="1000" placeholder="e.g. Show vendors with an outstanding amount due in the next 30 days" required></textarea>
+            <div class="form-footer">
+              <span class="hint">⌘ Enter to generate</span>
+              <button id="generate-button" type="submit">
+                <span>Generate query</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section id="result" class="result-card" aria-live="polite" hidden>
+          <div class="result-header">
+            <div>
+              <span class="success-dot"></span>
+              <h2>Generated query</h2>
+            </div>
+            <button id="copy-button" class="copy-button" type="button">Copy</button>
+          </div>
+          <pre><code id="query-output"></code></pre>
+        </section>
+
+        <div id="error" class="error" role="alert" hidden></div>
+
+        <section class="examples" aria-labelledby="examples-title">
+          <h2 id="examples-title">Try an example</h2>
+          <div class="example-grid">
+            <button type="button" class="example">List hardware inventory grouped by vendor</button>
+            <button type="button" class="example">Find unassigned laptops and mice</button>
+            <button type="button" class="example">Show overdue vendors with their due amount</button>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
